@@ -1,0 +1,16 @@
+flowchart LR
+  T["Tutor<br/>Navegador móvil"]
+  R["Personal clínico<br/>Navegador interno"]
+  WEB["Frontend web<br/>HTTPS"]
+  API["API de aplicación<br/>Autenticación · reglas"]
+  JOB["Trabajador programado<br/>Cola de recordatorios"]
+  DB[("Base relacional<br/>Backups diarios")]
+  WA["Proveedor autorizado<br/>WhatsApp"]
+
+  T --> WEB
+  R --> WEB
+  WEB --> API
+  API --> DB
+  JOB --> DB
+  JOB --> WA
+  WA --> T

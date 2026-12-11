@@ -1,0 +1,72 @@
+erDiagram
+  CLIENTE ||--o{ MASCOTA : tiene
+  CLIENTE ||--o{ CONSENTIMIENTO : otorga
+  CLIENTE ||--o{ RESERVA : solicita
+  MASCOTA ||--o{ RESERVA : participa
+  SERVICIO ||--o{ RESERVA : clasifica
+  USUARIO ||--o{ RESERVA : confirma
+  RESERVA ||--o| ATENCION : origina
+  USUARIO ||--o{ ATENCION : registra
+  ATENCION ||--o{ RECORDATORIO : programa
+  RESERVA ||--o{ RECORDATORIO : agenda
+  MASCOTA ||--o{ RECORDATORIO : recibe
+  USUARIO ||--o{ AUDITORIA : ejecuta
+
+  CLIENTE {
+    int id_cliente PK
+    string nombres
+    string whatsapp UK
+    string correo UK
+  }
+  MASCOTA {
+    int id_mascota PK
+    int id_cliente FK
+    string nombre
+    string especie
+  }
+  SERVICIO {
+    int id_servicio PK
+    string nombre UK
+    int duracion_minutos
+    boolean activo
+  }
+  USUARIO {
+    int id_usuario PK
+    string correo UK
+    string rol
+    string hash_contrasena
+  }
+  RESERVA {
+    int id_reserva PK
+    int id_cliente FK
+    int id_mascota FK
+    int id_servicio FK
+    datetime fecha_hora
+    string estado
+  }
+  ATENCION {
+    int id_atencion PK
+    int id_reserva FK
+    int id_profesional FK
+    date proximo_bano
+  }
+  CONSENTIMIENTO {
+    int id_consentimiento PK
+    int id_cliente FK
+    string tipo
+    boolean otorgado
+  }
+  RECORDATORIO {
+    int id_recordatorio PK
+    int id_mascota FK
+    int id_reserva FK
+    int id_atencion FK
+    string tipo
+    string estado
+  }
+  AUDITORIA {
+    int id_evento PK
+    int id_usuario FK
+    string entidad
+    string accion
+  }

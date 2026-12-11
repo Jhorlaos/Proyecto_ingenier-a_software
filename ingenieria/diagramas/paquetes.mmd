@@ -1,0 +1,14 @@
+flowchart TB
+  UI["Presentación<br/>Sitio público y panel interno"]
+  APP["Aplicación<br/>Casos de uso · validaciones · permisos"]
+  DOM["Dominio<br/>Cliente · Mascota · Servicio · Reserva · Atención"]
+  INFRA["Infraestructura<br/>SQL · auditoría · trabajador programado"]
+  WA["Adaptador externo<br/>Proveedor de WhatsApp"]
+  REGLA["El dominio no depende de capas externas"]
+
+  UI --> APP
+  APP --> DOM
+  APP --> INFRA
+  INFRA --> DOM
+  INFRA --> WA
+  DOM --- REGLA

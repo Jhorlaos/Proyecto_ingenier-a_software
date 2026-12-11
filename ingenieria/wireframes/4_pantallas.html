@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframes | Centro Veterinario Mandalay</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#193735;background:#edf3f1;--teal:#126c64;--mint:#dff3ed;--line:#cbd8d5;--gold:#e8b75e}
+*{box-sizing:border-box}body{margin:0;padding:32px}h1{font-size:30px;margin:0 0 8px}header p{color:#506765;margin:0 0 26px}.grid{display:grid;grid-template-columns:repeat(2,minmax(300px,1fr));gap:24px}.screen{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #17393612}.top{height:38px;background:#f3f7f6;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:6px}.dot{width:9px;height:9px;border-radius:50%;background:#b6c7c3}.name{font-size:12px;color:#607572;margin-left:8px}.body{padding:24px;min-height:420px}.brand{font-weight:700;color:var(--teal);letter-spacing:.02em}.muted{color:#657976;font-size:13px}.hero{margin:24px 0;background:var(--mint);padding:24px;border-radius:10px}.hero h2{font-size:24px;line-height:1.15;margin:0 0 10px}.btn{display:inline-block;background:var(--teal);color:#fff;padding:11px 16px;border-radius:7px;font-weight:600;font-size:13px;margin:8px 6px 0 0}.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}.field{margin:14px 0}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 6px}.input{border:1px solid var(--line);border-radius:6px;padding:10px;color:#73817f;font-size:13px;background:#fff}.input.full{width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{font-size:12px;line-height:1.5;margin:11px 0;color:#49605d}.bar{background:#f6f9f8;padding:12px;border-radius:8px;margin:16px 0;font-size:12px}.row{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;gap:10px;padding:12px 4px;border-bottom:1px solid #e5ecea;font-size:12px}.row.head{font-weight:700;color:#5a706c}.tag{color:#6b4a05;background:#fff1ca;border-radius:12px;padding:4px 8px;display:inline-block}.sectiontitle{font-size:21px;margin:18px 0 6px}.service{border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}.service strong{display:block;margin-bottom:5px}.privacy{font-size:11px;color:#637571;border-top:1px solid #e3ebe8;padding-top:12px;margin-top:18px}
+@media(max-width:760px){body{padding:18px}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.row{grid-template-columns:1.2fr 1fr .8fr}.row span:last-child{display:none}}
+</style>
+</head>
+<body>
+<header><h1>Wireframes de la plataforma</h1><p>Diseño objetivo para la web pública y el trabajo interno de la clínica. Datos de muestra; no son pacientes reales.</p></header>
+<main class="grid">
+<section class="screen" aria-labelledby="p01">
+<div class="top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="name">P-01 · Sitio y catálogo</span></div>
+<div class="body">
+<div class="brand">CENTRO VETERINARIO MANDALAY</div>
+<div class="hero"><h2 id="p01">Servicios para cuidar a tu mascota</h2><p class="muted">Consulta, vacunación, peluquería y certificados de viaje.</p><span class="btn">Solicitar cita</span><span class="btn alt">Contactar por WhatsApp</span></div>
+<h3 class="sectiontitle">Servicios</h3>
+<div class="service"><strong>Consulta veterinaria</strong><span class="muted">Atención en clínica · 40 min</span></div>
+<div class="service"><strong>Peluquería canina</strong><span class="muted">Baño y cuidado · solicitud de turno</span></div>
+<div class="service"><strong>Certificado de viaje</strong><span class="muted">Revisión de requisitos y fecha del viaje</span></div>
+</div>
+</section>
+<section class="screen" aria-labelledby="p02">
+<div class="top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="name">P-02 · Solicitar reserva</span></div>
+<div class="body">
+<div class="brand">SOLICITUD DE CITA</div><p class="muted">Recepción confirmará la disponibilidad del horario.</p>
+<div class="field"><label for="serv">Servicio</label><div id="serv" class="input full">Selecciona un servicio</div></div>
+<div class="two"><div class="field"><label for="pet">Nombre de la mascota</label><div id="pet" class="input full">Nombre</div></div><div class="field"><label for="species">Especie</label><div id="species" class="input full">Perro / Gato / Otro</div></div></div>
+<div class="two"><div class="field"><label for="date">Fecha preferida</label><div id="date" class="input full">DD / MM / AAAA</div></div><div class="field"><label for="time">Franja</label><div id="time" class="input full">Mañana / Tarde</div></div></div>
+<div class="field"><label for="owner">Nombre del tutor</label><div id="owner" class="input full">Nombre y apellido</div></div>
+<div class="field"><label for="phone">WhatsApp o teléfono</label><div id="phone" class="input full">Número de contacto</div></div>
+<p class="check">☐ Autorizo el tratamiento de los datos necesarios para responder a la solicitud.</p>
+<p class="check">☐ Deseo recibir recordatorios por WhatsApp. Esta autorización es opcional.</p>
+<span class="btn">Enviar solicitud</span><p class="privacy">La solicitud queda pendiente hasta que recepción confirme el turno.</p>
+</div>
+</section>
+<section class="screen" aria-labelledby="p03">
+<div class="top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="name">P-03 · Bandeja de recepción</span></div>
+<div class="body">
+<div class="brand">PANEL DE RECEPCIÓN</div><p class="muted">Sesión: Recepción demo · Rol: RECEPCIÓN</p>
+<div class="bar">Buscar tutor, mascota, servicio o fecha <span class="input" style="float:right;width:35%">Buscar</span></div>
+<div class="row head"><span>Solicitud</span><span>Servicio</span><span>Fecha</span><span>Estado</span></div>
+<div class="row"><span>R-0004 · Sara Demo</span><span>Certificado</span><span>12 dic · 10:00</span><span class="tag">Confirmada</span></div>
+<div class="row"><span>R-0002 · Mateo Demo</span><span>Consulta</span><span>13 dic · 11:00</span><span class="tag">Solicitada</span></div>
+<div class="row"><span>R-0005 · Lucia Demo</span><span>Consulta domicilio</span><span>15 dic · 14:00</span><span class="tag">Confirmada</span></div>
+<div class="bar"><strong>Solicitud seleccionada</strong><p class="muted">Tutor y mascota · modalidad · notas de coordinación · historial de cambios</p><span class="btn">Confirmar</span><span class="btn alt">Reprogramar</span><span class="btn alt">Cancelar</span></div>
+</div>
+</section>
+<section class="screen" aria-labelledby="p04">
+<div class="top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="name">P-04 · Registro rápido de atención</span></div>
+<div class="body">
+<div class="brand">CERRAR ATENCIÓN</div><p class="muted">Registra el servicio y las próximas fechas sugeridas por el profesional.</p>
+<div class="field"><label for="client">Tutor y mascota</label><div id="client" class="input full">Lucia Demo · Nala · Perro</div></div>
+<div class="field"><label for="service">Servicio realizado</label><div id="service" class="input full">Peluquería canina</div></div>
+<div class="field"><label for="summary">Nota de coordinación</label><div id="summary" class="input full" style="height:64px">Sin historia clínica ni diagnóstico en este módulo</div></div>
+<div class="two"><div class="field"><label for="bath">Próximo baño</label><div id="bath" class="input full">DD / MM / AAAA</div></div><div class="field"><label for="deworm">Desparasitación</label><div id="deworm" class="input full">DD / MM / AAAA</div></div></div>
+<div class="field"><label for="vaccine">Próxima vacuna</label><div id="vaccine" class="input full">DD / MM / AAAA</div></div>
+<p class="check">Recordatorios habilitados solo con autorización vigente.</p>
+<span class="btn">Guardar atención</span><span class="btn alt">Volver a agenda</span>
+</div>
+</section>
+</main>
+</body>
+</html>
+

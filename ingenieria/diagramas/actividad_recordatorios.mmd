@@ -1,0 +1,17 @@
+flowchart TD
+  A([Inicio diario]) --> B[Buscar recordatorios vencidos]
+  B --> C{¿Autorización vigente?}
+  C -- No --> D[Marcar OMITIDO y guardar motivo]
+  C -- Sí --> E{¿Dentro de 9:00 a 18:00 Bogotá?}
+  E -- No --> F[Mover tarea al siguiente horario permitido]
+  E -- Sí --> G{¿Ya fue enviado?}
+  G -- Sí --> H[Evitar duplicado]
+  G -- No --> I{¿Proveedor configurado?}
+  I -- No --> J[Mantener pendiente y avisar a recepción]
+  I -- Sí --> K[Enviar plantilla aprobada]
+  K --> L[Guardar resultado y respuesta]
+  D --> N([Fin])
+  F --> N
+  H --> N
+  J --> N
+  L --> N

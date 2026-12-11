@@ -1,0 +1,36 @@
+flowchart LR
+  T[Tutor de mascota]
+  R[Recepcionista]
+  P[Profesional]
+  A[Administrador]
+  CRON[Programador diario]
+  WA[Proveedor WhatsApp]
+
+  subgraph SISTEMA["Plataforma Mandalay"]
+    CU01([CU-01 Consultar servicios])
+    CU02([CU-02 Solicitar reserva])
+    CU03([CU-03 Retirar autorización])
+    CU04([CU-04 Gestionar solicitud])
+    CU05([CU-05 Consultar agenda])
+    CU06([CU-06 Registrar atención])
+    CU07([CU-07 Mantener catálogo])
+    CU08([CU-08 Preparar recordatorios])
+    CU09([CU-09 Registrar envío])
+    CU10([CU-10 Administrar usuarios])
+  end
+
+  T --> CU01
+  T --> CU02
+  T --> CU03
+  R --> CU04
+  R --> CU05
+  P --> CU05
+  P --> CU06
+  A --> CU07
+  A --> CU10
+  CRON --> CU08
+  WA --> CU09
+  CU02 -. incluye .-> CU01
+  CU04 -. extiende: confirmar / reprogramar / cancelar .-> CU05
+  CU08 -. incluye: validar autorización .-> CU03
+  CU09 -. resultado de entrega .-> CU08

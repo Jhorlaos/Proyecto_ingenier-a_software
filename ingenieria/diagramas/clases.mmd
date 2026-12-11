@@ -1,0 +1,63 @@
+classDiagram
+  class Cliente {
+    +int idCliente
+    +string nombres
+    +string whatsapp
+    +retirarAutorizacion()
+  }
+  class Mascota {
+    +int idMascota
+    +string nombre
+    +string especie
+  }
+  class Servicio {
+    +int idServicio
+    +string nombre
+    +int duracionMinutos
+    +bool activo
+  }
+  class Reserva {
+    +int idReserva
+    +datetime fechaHora
+    +EstadoReserva estado
+    +confirmar()
+    +reprogramar()
+    +cancelar()
+  }
+  class Atencion {
+    +int idAtencion
+    +datetime fecha
+    +registrarProximasFechas()
+  }
+  class Consentimiento {
+    +int idConsentimiento
+    +string finalidad
+    +bool otorgado
+    +datetime fechaEvento
+  }
+  class Recordatorio {
+    +int idRecordatorio
+    +datetime fechaProgramada
+    +EstadoEnvio estado
+  }
+  class Usuario {
+    +int idUsuario
+    +string correo
+    +Rol rol
+    +bool activo
+  }
+  class EventoAuditoria {
+    +int idEvento
+    +string accion
+    +datetime fecha
+  }
+
+  Cliente "1" --> "0..*" Mascota
+  Cliente "1" --> "0..*" Consentimiento
+  Cliente "1" --> "0..*" Reserva
+  Mascota "1" --> "0..*" Reserva
+  Servicio "1" --> "0..*" Reserva
+  Reserva "1" --> "0..1" Atencion
+  Atencion "1" --> "0..*" Recordatorio
+  Usuario "1" --> "0..*" Atencion : registra
+  Usuario "0..1" --> "0..*" EventoAuditoria

@@ -1,0 +1,14 @@
+flowchart TD
+  A([Inicio]) --> B[El tutor elige servicio y horario preferido]
+  B --> C[Completa datos mínimos y autorización de tratamiento]
+  C --> D{¿Campos válidos?}
+  D -- No --> E[Señalar errores y conservar campos]
+  E --> C
+  D -- Sí --> F[Guardar solicitud como SOLICITADA]
+  F --> G[Mostrar identificador y canal WhatsApp]
+  G --> H[Recepción revisa horario y solicitud]
+  H --> I{¿Horario disponible?}
+  I -- Sí --> J[Confirmar solicitud y registrar quién cambió el estado]
+  I -- No --> K[Proponer otra hora y esperar acuerdo del tutor]
+  K --> H
+  J --> Z([Fin])
